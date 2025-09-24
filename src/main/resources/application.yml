@@ -1,0 +1,11 @@
+queue:
+  workers: 2          # how many worker threads to launch
+  max-retries: 3      # retry attempts per job
+  backoff-base-ms: 500  # base for exponential backoff
+server:
+  port: 8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,metrics"

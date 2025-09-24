@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Distributed Queue Dashboard</title>
+<h1>Queue Stats</h1>
+<pre id="stats">loading...</pre>
+
+<h2>Enqueue</h2>
+<button onclick="post('print','hello from dashboard')">Enqueue print</button>
+<button onclick="post('flaky','maybe')">Enqueue flaky</button>
+<button onclick="post('fail','nope')">Enqueue fail</button>
+
+<script>
+    async function refresh(){
+        const r = await fetch('/api/stats');
+        document.getElementById('stats').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function post(type,payload){
+        await fetch('/api/tasks',{method:'POST',headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({type,payload})});
+        refresh();
+    }
+    setInterval(refresh, 2000);
+    refresh();
+</script>
